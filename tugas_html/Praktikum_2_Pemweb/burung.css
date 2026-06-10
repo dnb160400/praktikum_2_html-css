@@ -1,0 +1,362 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --hijau-tua: #2D5016;
+  --hijau-mid: #4A7C2F;
+  --hijau-muda: #7BAD52;
+  --hijau-terang: #C8E6A0;
+  --krem: #F5F0E8;
+  --krem-gelap: #E8DFC8;
+  --coklat: #6B4423;
+  --coklat-muda: #A0724A;
+  --emas: #C9921A;
+  --putih: #FDFAF5;
+  --teks-gelap: #1A2E0A;
+  --teks-mid: #3D5A20;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--krem);
+  color: var(--teks-gelap);
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+#header {
+  background-color: var(--hijau-tua);
+  padding: 48px 24px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(74,124,47,0.3) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(201,146,26,0.15) 0%, transparent 50%);
+}
+#header > * { position: relative; }
+
+#header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 42px);
+  color: var(--krem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 20px;
+}
+
+.desk {
+  display: inline-block;
+  background: rgba(255,255,255,0.08);
+  border-left: 3px solid var(--emas);
+  padding: 16px 24px;
+  margin: 0 auto;
+  max-width: 620px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--krem-gelap);
+  text-align: left;
+  line-height: 1.8;
+  border-radius: 0 8px 8px 0;
+}
+#soekarno {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: var(--emas);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── NAVIGASI ── */
+nav.menu {
+  background-color: var(--hijau-mid);
+  text-align: center;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+nav.menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+}
+nav.menu li a {
+  display: block;
+  padding: 14px 32px;
+  color: var(--krem);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+}
+nav.menu li a:hover {
+  background-color: var(--hijau-tua);
+  color: var(--emas);
+}
+
+/* ── HERO GAMBAR ── */
+.gambar {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 24px;
+  background: var(--putih);
+}
+.gambar img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--hijau-muda);
+  box-shadow: 0 4px 20px rgba(45,80,22,0.2);
+}
+
+/* ── KONTEN UTAMA ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.isi {
+  background: var(--putih);
+  padding: 40px 0;
+}
+.isi .container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.isi p {
+  font-size: 16px;
+  color: #2A3A1A;
+  line-height: 1.85;
+}
+.isi p:first-child::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--hijau-tua);
+  float: left;
+  line-height: 0.8;
+  margin: 8px 12px -4px 0;
+}
+.jawa {
+  font-weight: 600;
+  color: var(--hijau-mid);
+}
+
+/* ── SECTION UMUM ── */
+section {
+  padding: 56px 0;
+}
+section:nth-child(even) {
+  background: var(--putih);
+}
+section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--hijau-tua);
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--hijau-terang);
+}
+
+/* ── PROFIL ── */
+#profil-section {
+  background: var(--krem);
+}
+#profil-section ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+#profil-section ul li {
+  background: var(--putih);
+  border: 1px solid var(--hijau-terang);
+  border-left: 4px solid var(--hijau-mid);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  font-size: 15px;
+  color: #2A3A1A;
+  line-height: 1.7;
+}
+
+/* ── BUDIDAYA ── */
+#beternak-section {
+  background: var(--putih);
+}
+#beternak-section ol {
+  list-style: none;
+  counter-reset: langkah;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#beternak-section ol li {
+  counter-increment: langkah;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+#beternak-section ol li::before {
+  content: counter(langkah);
+  min-width: 40px;
+  height: 40px;
+  background: var(--hijau-tua);
+  color: var(--krem);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+#beternak-section h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--hijau-tua);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+#beternak-section p {
+  font-size: 15px;
+  color: #3A4A2A;
+  line-height: 1.75;
+}
+
+/* ── KOLEKSI FOTO ── */
+.koleksi {
+  background: var(--hijau-tua);
+  padding: 40px 24px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.koleksi img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid rgba(200,230,160,0.3);
+  transition: transform 0.2s;
+}
+.koleksi img:hover {
+  transform: scale(1.04);
+}
+
+/* ── PROMO / HARGA ── */
+#harga-section {
+  background: var(--krem);
+}
+.promo-card {
+  background: var(--hijau-tua);
+  border-radius: 16px;
+  padding: 40px 40px 32px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.promo-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--krem);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.harga-bungkus {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.harga-coret {
+  color: rgba(200,230,160,0.6);
+  text-decoration: line-through;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.harga-baru {
+  color: var(--emas);
+  font-size: 42px;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+.harga-label {
+  color: var(--krem-gelap);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.wa-info {
+  background: var(--emas);
+  color: var(--teks-gelap);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+.marketplace-label {
+  color: var(--krem-gelap);
+  font-size: 14px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.toko-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toko-list li a {
+  background: rgba(255,255,255,0.12);
+  color: var(--krem);
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(200,230,160,0.3);
+  transition: background 0.2s;
+}
+.toko-list li a:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--teks-gelap);
+  color: rgba(245,240,232,0.6);
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .gambar img { width: 140px; height: 140px; }
+  .promo-card { padding: 28px 20px 24px; }
+  #profil-section ul { grid-template-columns: 1fr; }
+  nav.menu li a { padding: 12px 16px; font-size: 13px; }
+}
